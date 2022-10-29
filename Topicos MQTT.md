@@ -25,9 +25,15 @@ WiFi pss |
 
 **Cabecera:** `juego/plantitas/plantitas`
 
-### Publica
+**Resumen**
 
-#### `.../estado`
+- [/estado](#-/estado) - publica el estado
+
+### `/estado`
+
+- Publica Json
+- Publica cada vez que hay un cambio
+- Publica cada KeepAlive (15seg)
 
 ```javascript
 {
@@ -35,10 +41,3 @@ WiFi pss |
   "halls":{0,0,1}
 }
 ```
-
-- Publica cada vez que hay un cambio
-- Publica cada KeepAlive (15seg)
-
-### Subscribe
-
-## No se subscribre a nada
