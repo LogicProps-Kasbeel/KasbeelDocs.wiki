@@ -11,6 +11,16 @@ Campo        | Descripción
 **_nombre_** | Nombre unico de cada esp8266
 **_args_**   | Argumentos dependientes de cada esp8266
 
-# Plantitas
+# Utiles MQTT
 
-Publicar:
+**Subscribirse a un topico**
+
+```bash
+mosquitto_sub -d -u epiphany2 -P epiphany -t dev/test
+```
+
+**Publicar a un topico**
+
+```bash
+mosquitto_pub -d -u epiphany2 -P epiphany -t dev/test -m "Hello, World!"
+```
