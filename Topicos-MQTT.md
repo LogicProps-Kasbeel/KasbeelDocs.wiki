@@ -27,7 +27,7 @@ WiFi pss |
 
 **Resumen**
 
-- [/estado](#-/estado) - publica el estado
+- [/estado](#-estado) - publica el estado
 
 ### `/estado`
 
