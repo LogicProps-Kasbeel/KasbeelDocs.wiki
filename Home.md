@@ -16,11 +16,11 @@ Campo        | Descripción
 **Subscribirse a un topico**
 
 ```bash
-mosquitto_sub -d -u epiphany2 -P epiphany -t dev/test
+mosquitto_sub -d -u kasbeel -P kasbeel -t dev/test
 ```
 
 **Publicar a un topico**
 
 ```bash
-mosquitto_pub -d -u epiphany2 -P epiphany -t dev/test -m "Hello, World!"
+mosquitto_pub -d -u kasbeel -P kasbeel -t dev/test -m "Hello, World!"
 ```
