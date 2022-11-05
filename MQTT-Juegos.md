@@ -27,7 +27,7 @@ WiFi pss |
 
 - **Cabecera** `juego/coloresCond/coloresCond`
 - **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/JuegoColores/colores_conductivos)
-- **Esquema Electrico**: [Link al esquema electrico]()
+- **Esquema Electrico**: [Link al esquema electrico](https://github.com/LogicProps-Kasbeel/KasbeelDocs/blob/main/esquemas_electricos/colores_conductivos.svg)
 
 **Resumen**
 
@@ -110,7 +110,7 @@ Modo      | Descripción
 
 - **Cabecera:** `juego/coloresCond/plantitas`
 - **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/JuegoColores/plantitas)
-- **Esquema Electrico**: [Link al esquema electrico]()
+- **Esquema Electrico**: [Link al esquema electrico](https://github.com/LogicProps-Kasbeel/KasbeelDocs/blob/main/esquemas_electricos/plantitas.svg)
 
 **Resumen**
 
