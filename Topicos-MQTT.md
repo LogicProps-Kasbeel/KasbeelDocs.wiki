@@ -29,15 +29,16 @@ WiFi pss |
 
 - **Cabecera** `juego/coloresCond/coloresCond`
 - **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/colores_conductivos)
+- **Esquema Electrico**: [Link al esquema electrico]()
 
 **Resumen**
 
-Topico                             | P/S | Descripción
----------------------------------- | --- | ----------------------------------
-[`/estado`](#coloresCond/estado)   | Pub | Info estado
-[`/mano`](#coloresCond/mano)       | Pub | Ultima mano pulsada
-[`/comando`](#coloresCond/comando) | Sub | Se subscribe a comandos
-[`/debug/`](#coloresCond/debug/)   | Pub | Publica info debug si debug activo
+Topico                            | P/S | Descripción
+--------------------------------- | --- | ----------------------------------
+[`/estado`](#coloresCondestado)   | Pub | Info estado
+[`/mano`](#coloresCondmano)       | Pub | Ultima mano pulsada
+[`/comando`](#coloresCondcomando) | Sub | Se subscribe a comandos
+[`/debug/`](#coloresConddebug)    | Pub | Publica info debug si debug activo
 
 ### `coloresCond/estado`
 
@@ -91,6 +92,18 @@ Modo      | Descripción
 `idle`    | Leds apagados y botones no hacen nada
 `standby` | Leds encendidos y parpadean, pero juego desactivado
 `active`  | Leds encendidos y juego activado
+`solved`  | Leds apagados y juego resuelto
+
+### `coloresCond/debug/`
+
+- **Publica** un topico para cada mano con el valor analogico de la lectura
+
+  - `coloresCond/debug/red`
+  - `coloresCond/debug/green`
+  - `coloresCond/debug/blue`
+
+- Valor entre 0 y 1025
+- Se activa desde **comando**
 
 --------------------------------------------------------------------------------
 
