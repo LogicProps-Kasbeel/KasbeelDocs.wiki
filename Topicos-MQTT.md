@@ -28,7 +28,7 @@ WiFi pss |
 ## Colores Conductivos
 
 - **Cabecera** `juego/coloresCond/coloresCond`
-- **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/colores_conductivos)
+- **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/JuegoColores/colores_conductivos)
 - **Esquema Electrico**: [Link al esquema electrico]()
 
 **Resumen**
@@ -103,25 +103,28 @@ Modo      | Descripción
   - `coloresCond/debug/blue`
 
 - Valor entre 0 y 1025
+
 - Se activa desde **comando**
 
 --------------------------------------------------------------------------------
 
 ## Plantitas
 
-**Cabecera:** `juego/coloresCond/plantitas`
+- **Cabecera:** `juego/coloresCond/plantitas`
+- **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/JuegoColores/plantitas)
+- **Esquema Electrico**: [Link al esquema electrico]()
 
 **Resumen**
 
-Topico    | Descripción
---------- | -----------------
-`/estado` | publica el estado
+Topico                        | P/S | Descripción
+----------------------------- | --- | -----------------
+[`/estado`](#plantitasestado) | Pub | publica el estado
 
-### `/estado`
+### `plantitas/estado`
 
-- Publica Json
 - Publica cada vez que hay un cambio
-- Publica cada KeepAlive (15seg)
+- **KeepAlive** 5 seg
+- **Publica** json
 
 ```javascript
 {
