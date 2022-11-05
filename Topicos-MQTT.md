@@ -23,52 +23,66 @@ WiFi pss |
 
 # Juegos
 
-## Colores Reactivos
+--------------------------------------------------------------------------------
 
-**Cabecera** `juego/coloresReact/coloresReact`
+## Colores Conductivos
+
+- **Cabecera** `juego/coloresCond/coloresCond`
+- **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/colores_conductivos)
 
 **Resumen**
 
-Topico     | Descripción
----------- | -------------------------------
-`/estado`  | publica el estado
-`/boton`   | publica el ultimo boton pulsado
-`/comando` | Se subscribe a comandos
+Topico                             | P/S | Descripción
+---------------------------------- | --- | ----------------------------------
+[`/estado`](#coloresCond/estado)   | Pub | Info estado
+[`/mano`](#coloresCond/mano)       | Pub | Ultima mano pulsada
+[`/comando`](#coloresCond/comando) | Sub | Se subscribe a comandos
+[`/debug/`](#coloresCond/debug/)   | Pub | Publica info debug si debug activo
 
-### `/estado`
+### `coloresCond/estado`
 
-- Publica Json cada cambio y keepAlive
-- Informacion de boton, estado y leds
+- **KeepAlive**: 5 seg
+- **Publica:** json
 
 ```javascript
 {
-  /* Color del ultimo boton: red, green, o blue*/
-  "btn":"red",
+  /* Modo operacion*/
+  "modo": "idle" | "standby" | "active" | "solved" ,
 
-  /* Mod: idle, standby o active*/
-  "modo":"idle",
-
-  /* Estado de los leds [red, green, blue]*/
-  "led":[0,0,0]
+  /* Publicar informacion de debug? */
+  "debug": true | false
 }
 ```
 
-### `/boton`
+### `coloresCond/mano`
 
-- Publica string del boton pulsado
-
-```javascript
-"red" | "green" | "blue"
-```
-
-### `/comando`
-
-- Subscribe para comandos de cambiar de modo
+- **Publica:** json
+- **manoCorrecta** y **sec_cnt** solo estan en modo **"active"**
 
 ```javascript
 {
-  /* Color del ultimo boton: red, green, o blue*/
-  "modo":"idle" | "active" | "standby" ,
+  /* Ultima mano pulsada */
+  "mano": "red" | "green" | "blue",
+
+  /* La mano correcta en la Secuencia  */
+  "manoCorrecta": "red" | "green" | "blue",
+
+  /* Contador de la secuencia */
+  "sec_cnt":1
+}
+```
+
+### `coloresCond/comando`
+
+- **Subscribe** a json
+
+```javascript
+{
+  /* Modo de operacion */
+  "modo":"idle" | "active" | "standby" | "solved" ,
+
+  /* Publicar informacion de debug? */
+  "debug": true | false
 }
 ```
 
@@ -82,7 +96,7 @@ Modo      | Descripción
 
 ## Plantitas
 
-**Cabecera:** `juego/plantitas/plantitas`
+**Cabecera:** `juego/coloresCond/plantitas`
 
 **Resumen**
 
