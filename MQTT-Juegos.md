@@ -21,11 +21,9 @@ Contr    | kasbeel
 WiFi usr |
 WiFi pss |
 
-# Juegos
-
 --------------------------------------------------------------------------------
 
-## Colores Conductivos
+# Colores Conductivos
 
 - **Cabecera** `juego/coloresCond/coloresCond`
 - **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/JuegoColores/colores_conductivos)
@@ -40,7 +38,7 @@ Topico                            | P/S | Descripción
 [`/comando`](#coloresCondcomando) | Sub | Se subscribe a comandos
 [`/debug/`](#coloresConddebug)    | Pub | Publica info debug si debug activo
 
-### `coloresCond/estado`
+## `coloresCond/estado`
 
 - **KeepAlive**: 5 seg
 - **Publica:** json
@@ -55,7 +53,7 @@ Topico                            | P/S | Descripción
 }
 ```
 
-### `coloresCond/mano`
+## `coloresCond/mano`
 
 - **Publica:** json
 - **manoCorrecta** y **sec_cnt** solo estan en modo **"active"**
@@ -73,7 +71,7 @@ Topico                            | P/S | Descripción
 }
 ```
 
-### `coloresCond/comando`
+## `coloresCond/comando`
 
 - **Subscribe** a json
 
@@ -94,7 +92,7 @@ Modo      | Descripción
 `active`  | Leds encendidos y juego activado
 `solved`  | Leds apagados y juego resuelto
 
-### `coloresCond/debug/`
+## `coloresCond/debug/`
 
 - **Publica** un topico para cada mano con el valor analogico de la lectura
 
@@ -108,7 +106,7 @@ Modo      | Descripción
 
 --------------------------------------------------------------------------------
 
-## Plantitas
+# Plantitas
 
 - **Cabecera:** `juego/coloresCond/plantitas`
 - **Codigo**: [Link a la carpeta codigo](https://github.com/LogicProps-Kasbeel/codigos-esp8266/tree/main/juegos/JuegoColores/plantitas)
@@ -120,7 +118,7 @@ Topico                        | P/S | Descripción
 ----------------------------- | --- | -----------------
 [`/estado`](#plantitasestado) | Pub | publica el estado
 
-### `plantitas/estado`
+## `plantitas/estado`
 
 - Publica cada vez que hay un cambio
 - **KeepAlive** 5 seg
