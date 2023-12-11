@@ -57,3 +57,10 @@ Disable
 ```
 sudo systemctl disable nodered.service
 ```
+
+**Symbolic Link to project**
+```
+ln -s  ~/.node-red/projects/control-Kasbeel ~/control-Kasbeel
+```
+
+# 
