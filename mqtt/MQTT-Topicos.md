@@ -47,10 +47,13 @@ Topico | Ejemplo | Descripcion
 --- | --- | ---
 `restart` | 1 | Reinicia el chip si recibe este topico
 
-# Juegos
+
+
+
+# Devices
 
 ## macetas
-**Nombre**: `juegos/macetas/`
+**Nombre**: `devices/macetas/`
 
 ### Publicados
 

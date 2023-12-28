@@ -63,6 +63,10 @@ sudo systemctl disable nodered.service
 ln -s  ~/.node-red/projects/control-Kasbeel ~/control-Kasbeel
 ```
 
+## Securing NodeRed Https
+
+
+
 # Mosquitto
 To install the Mosquitto broker on a Raspberry Pi, you can follow these steps. Mosquitto is a popular MQTT broker that facilitates communication between IoT devices.
 
