@@ -63,4 +63,87 @@ sudo systemctl disable nodered.service
 ln -s  ~/.node-red/projects/control-Kasbeel ~/control-Kasbeel
 ```
 
-# 
+# Mosquitto
+To install the Mosquitto broker on a Raspberry Pi, you can follow these steps. Mosquitto is a popular MQTT broker that facilitates communication between IoT devices.
+
+1. **Update Package List:**
+   Open a terminal on your Raspberry Pi and update the package list:
+
+   ```bash
+   sudo apt update && sudo apt upgrade
+   ```
+
+2. **Install Mosquitto:**
+   Install the Mosquitto broker:
+
+   ```bash
+   sudo apt install -y mosquitto mosquitto-clients
+   ```
+
+3. **Configure MQTT for user ans password**
+   Edit broker configuration
+   ```bash
+   sudo nano /etc/mosquitto/mosquitto.conf
+   ```
+
+   At the bottom of this file, you should see the line:
+   ```
+   include_dir /etc/mosquitto/conf.d
+   ```
+
+   Go to `/etc/mosquitto/conf.d` and add custom config file: 
+   ```bash
+   sudo nano /etc/mosquitto/conf.d/kasbeel.conf
+   ```
+
+   Add the following lines to the bottom of the file
+   ```
+   allow_anonymous false
+   password_file /etc/mosquitto/pwfile
+   listener 1883
+   ```
+
+   Create user and password, replacing `username` and typing out the password
+   ```bash
+   sudo mosquitto_passwd -c /etc/mosquitto/pwfile username
+   ```
+
+   Reboot 
+   ```bash
+   sudo reboot
+   ```
+
+4. **Check the mosquitto service**
+   During the installation, the Mosquitto service should start automatically. You can check its status with:
+
+   ```bash
+   sudo systemctl status mosquitto
+   ```
+
+   If it's not running, you can start it with:
+
+   ```bash
+   sudo systemctl start mosquitto
+   ```
+
+   To enable Mosquitto to start on boot, use:
+
+   ```bash
+   sudo systemctl enable mosquitto
+   ```
+
+5. **Test Mosquitto:**
+   You can test the Mosquitto broker by subscribing to a topic and publishing a message. Open two terminal windows:
+
+   Terminal 1 (Subscribe):
+   ```bash
+   mosquitto_sub -h localhost -t test/topic
+   ```
+
+   Terminal 2 (Publish):
+   ```bash
+   mosquitto_pub -h localhost -t test/topic -m "Hello, MQTT!"
+   ```
+
+   You should see the message "Hello, MQTT!" appearing in the first terminal.
+
