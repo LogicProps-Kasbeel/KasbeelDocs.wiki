@@ -63,4 +63,64 @@ sudo systemctl disable nodered.service
 ln -s  ~/.node-red/projects/control-Kasbeel ~/control-Kasbeel
 ```
 
-# 
+
+
+
+# Setup Fixed Ip
+> Bookworm uses NetworkManager which has graphical and cli configuration/status tools.
+
+**Check connection name with**
+```bash
+kasbeel@kasbeel:~$ nmcli con show
+NAME                UUID                                  TYPE      DEVICE 
+Wired connection 1  78f189c7-a513-394c-9cf3-cd6b4b151129  ethernet  eth0   
+lo                  715eb882-caba-4a62-b00c-f1861f64acfb  loopback  lo     
+preconfigured       85b28655-0751-4500-b754-5830bcf03fb0  wifi      wlan0 
+```
+
+**Change name**
+```bash
+sudo nmcli connection modify "Wired connection 1" connection.id wiredcasa
+```
+
+**Change `eht0` ip**
+```bash 
+sudo nmcli con mod wiredcasa ipv4.addresses 192.168.1.80/24
+
+sudo nmcli con mod wiredcasa ipv4.gateway 192.168.1.1
+
+sudo nmcli con mod wiredcasa ipv4.dns 192.168.1.1
+
+sudo nmcli con mod wiredcasa ipv4.method manual
+
+# Save Changes
+sudo nmcli con up wiredcasa
+```
+Can view cahnges  **`/etc/NetworkManager/system-connections/wiredcasa.nmconnection`** 
+
+
+**Edit the NetworkManager configuration file:**
+```bash
+sudo nano /etc/NetworkManager/system-connections/wiredcasa.nmconnection
+```
+
+**Add static IP configuration**
+```
+[ipv4]
+method=manual
+address1=192.168.1.80/24
+gateway=192.168.1.1
+dns=192.168.1.1
+```
+
+
+Save and restart Network Manager
+```bash
+sudo systemctl restart NetworkManager
+```
+
+Verify Changes
+```bash
+nmcli connection show YOUR_CONNECTION_NAME | grep IP4.ADDRESS
+```
+
