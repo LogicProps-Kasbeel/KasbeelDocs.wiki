@@ -46,7 +46,7 @@
 Topico | Ejemplo | Descripcion
 --- | --- | ---
 `restart` | 1 | Reinicia el chip si recibe este topico
-
+`cmd/reqinfo` | 1 | Pide la información de versión y fw al dispositivo
 
 
 
