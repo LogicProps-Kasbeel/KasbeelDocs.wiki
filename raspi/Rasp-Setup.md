@@ -212,3 +212,8 @@ Verify Changes
 ```bash
 nmcli connection show YOUR_CONNECTION_NAME | grep IP4.ADDRESS
 ```
+
+
+# Remote connection
+
+https://www.duckdns.org/install.jsp
