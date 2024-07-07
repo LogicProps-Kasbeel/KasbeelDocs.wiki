@@ -60,7 +60,10 @@ Topico | Ejemplo | Descripcion
 
 
 
-<details><summary><h2>macetas</h2></summary>
+<details><summary>
+
+## macetas
+</summary>
 
 **Nombre**: `devices/macetas/`
 
@@ -73,4 +76,9 @@ Topico | Ejemplo | Descripcion
 
 ### Subscritos
 
+### Esquema
+![Macetas](https://github.com/LogicProps-Kasbeel/KasbeelDocs/blob/main/esquemas_electricos/macetas.svg)
+
+
 </details>
+
