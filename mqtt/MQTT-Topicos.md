@@ -35,6 +35,12 @@
     <td>1250</td>
     <td>Tiempo desde inicio que se publica cada 5segundos</td>
   </tr>
+  <tr>
+    <td><code>ip</code></td>
+    <td>"192.168.1.52"</td>
+    <td>Ip del dispositivo</td>
+  </tr>
+
 </tbody>
 </table>
 
