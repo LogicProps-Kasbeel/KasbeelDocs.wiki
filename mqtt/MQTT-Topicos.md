@@ -58,7 +58,11 @@ Topico | Ejemplo | Descripcion
 
 # Devices
 
+<details><summary>
+
 ## macetas
+</summary>
+
 **Nombre**: `devices/macetas/`
 
 ### Publicados
@@ -69,3 +73,5 @@ Topico | Ejemplo | Descripcion
 `resuelto` | 1/0 | `1` si todos los halls colocados
 
 ### Subscritos
+
+</details>
