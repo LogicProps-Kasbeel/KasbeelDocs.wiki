@@ -58,10 +58,9 @@ Topico | Ejemplo | Descripcion
 
 # Devices
 
-<details><summary>
 
-## macetas
-</summary>
+
+<details><summary><h2>macetas</h2></summary>
 
 **Nombre**: `devices/macetas/`
 
