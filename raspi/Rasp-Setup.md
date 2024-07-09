@@ -214,6 +214,115 @@ nmcli connection show YOUR_CONNECTION_NAME | grep IP4.ADDRESS
 ```
 
 
+
 # Remote connection
 
+### 1. Set Up Port Forwarding on Your Router
+Log into your router’s web interface. This is typically done by entering the router’s IP address in a web browser (e.g., `192.168.1.1`).
+
+Look for the Port Forwarding section. The exact location and terminology might vary depending on your router’s brand and model. Once found, add two new port forwarding rules:
+
+- **Rule 1**: For SSH
+  - **External Port**: 22
+  - **Internal Port**: 22
+  - **Internal IP Address**: The static IP address of your Raspberry Pi (e.g., `192.168.1.80`)
+  - **Protocol**: TCP
+
+- **Rule 2**: For Node-RED (Port 1880)
+  - **External Port**: 1880
+  - **Internal Port**: 1880
+  - **Internal IP Address**: The static IP address of your Raspberry Pi (e.g., `192.168.1.80`)
+  - **Protocol**: TCP
+
+Save the settings.
+
+### 2. Secure Your SSH (Optional but Recommended)
+For better security, consider changing the default SSH port and using key-based authentication.
+
+#### Change SSH Port
+Edit the SSH configuration file:
+```sh
+sudo nano /etc/ssh/sshd_config
+```
+Find the line `#Port 22` and change it to another port (e.g., `Port 2222`). Save and exit.
+
+Restart the SSH service:
+```sh
+sudo systemctl restart ssh
+```
+
+Update the port forwarding rule for SSH on your router to match the new port.
+
+#### Set Up SSH Key-Based Authentication
+Generate a key pair on your local machine:
+```sh
+ssh-keygen -t rsa
+```
+Copy the public key to your Raspberry Pi:
+```sh
+ssh-copy-id -i ~/.ssh/id_rsa.pub pi@192.168.1.100
+```
+
+Disable password authentication by editing the SSH configuration file:
+```sh
+sudo nano /etc/ssh/sshd_config
+```
+Find the line `#PasswordAuthentication yes` and change it to `PasswordAuthentication no`. Save and exit.
+
+Restart the SSH service:
+```sh
+sudo systemctl restart ssh
+```
+
+### 3. Download DuckDNS
 https://www.duckdns.org/install.jsp
+
+Login to DuckDns and create a domain
+
+
+
+then lets make a directory to put your files in, move into it and make our main script 
+```sh
+mkdir duckdns
+cd duckdns
+nano duck.sh
+```
+
+Paste the following:
+```
+echo url="https://www.duckdns.org/update?domains=kasbeel&token=a7c4d0ad-114e-40ef-ba1d-d217904a50f2&ip=" | curl -k -o ~/duckdns/duck.log -K -
+```
+Replace token with user token. Save and exit
+
+#### Crontab job
+Make file executable
+```sh
+chmod 700 duck.sh
+```
+next we wil be using the cron process to make the script get run every 5 minutes
+```sh
+crontab -e
+```
+```
+*/5 * * * * ~/duckdns/duck.sh >/dev/null 2>&1
+```
+
+The final task for Raspbmc is to make the cron autostart on reboot for Raspbian you don't need to do this
+first we simply manualy start the crontab
+```sh
+sudo service cron start
+```
+
+### 4. Accessing Your Raspberry Pi from Outside Your Network
+Use URL `http://kasbeel.duckdns.org`:
+
+- For SSH (if you changed the port to 2222):
+  ```sh
+  ssh -p 2222 pi@<your-external-ip>
+  ```
+- For Node-RED (port 1880):
+  Open a web browser and navigate to:
+  ```
+  http://<your-external-ip>:1880
+  ```
+
