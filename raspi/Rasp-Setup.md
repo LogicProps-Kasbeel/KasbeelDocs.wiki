@@ -1,4 +1,83 @@
 
+# Raspian Desktop
+
+1. Install raspberry Pi Imager: https://www.raspberrypi.com/software/
+
+2. Choose Device: RASPBERRY PI
+
+3. Operating System: RASPBERRY PI OS (64-BIT)
+
+4. Choose Storage
+
+5. Enable SSH with custom settings:
+   - hostname: kasbeel
+   - Enable SSH authentication
+
+6. Write and boot Pi 
+
+
+# Setup Fixed Ip
+> Bookworm uses NetworkManager which has graphical and cli configuration/status tools.
+
+**Check connection name with**
+```bash
+kasbeel@kasbeel:~$ nmcli con show
+NAME                UUID                                  TYPE      DEVICE 
+Wired connection 1  78f189c7-a513-394c-9cf3-cd6b4b151129  ethernet  eth0   
+lo                  715eb882-caba-4a62-b00c-f1861f64acfb  loopback  lo     
+preconfigured       85b28655-0751-4500-b754-5830bcf03fb0  wifi      wlan0 
+```
+
+**Change name**
+```bash
+sudo nmcli connection modify "Wired connection 1" connection.id wiredcasa
+```
+
+**Change `eht0` ip**
+```bash 
+sudo nmcli con mod wiredcasa ipv4.addresses 192.168.1.80/24
+
+sudo nmcli con mod wiredcasa ipv4.gateway 192.168.1.1
+
+sudo nmcli con mod wiredcasa ipv4.dns 192.168.1.1
+
+sudo nmcli con mod wiredcasa ipv4.method manual
+
+# Save Changes
+sudo nmcli con up wiredcasa
+```
+Can view cahnges  **`/etc/NetworkManager/system-connections/wiredcasa.nmconnection`** 
+
+
+**Edit the NetworkManager configuration file:**
+```bash
+sudo nano /etc/NetworkManager/system-connections/wiredcasa.nmconnection
+```
+
+**Add static IP configuration**
+```
+[ipv4]
+method=manual
+address1=192.168.1.80/24
+gateway=192.168.1.1
+dns=192.168.1.1
+```
+
+
+Save and restart Network Manager
+```bash
+sudo systemctl restart NetworkManager
+```
+
+Verify Changes
+```bash
+nmcli connection show YOUR_CONNECTION_NAME | grep IP4.ADDRESS
+```
+
+
+
+
+
 # Github
 - [Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
@@ -33,7 +112,12 @@ else
 fi
 ```
 
+
+
+
+
 # Node Red
+### 1. Install and run 
 [Running node-red on Raspberry Pi](https://nodered.org/docs/getting-started/raspberrypi)
 
 Run:
@@ -47,7 +131,7 @@ Utils:
 - `node-red-restart` - this stops and restarts the Node-RED service
 - `node-red-log` - this displays the log output of the service
 
-**AutoStart on Boot**
+### 2. AutoStart on Boot
 Enable
 ```
 sudo systemctl enable nodered.service
@@ -58,12 +142,65 @@ Disable
 sudo systemctl disable nodered.service
 ```
 
+### 3. Enabling projects
+
+Edit `.node-red/settings.js`
+
+**Enable projects**
+```javascript
+projects: {
+      /** To enable the Projects feature, set this value to true */
+      enabled: true,
+      workflow: {
+          /** Set the default projects workflow mode.
+           *  - manual - you must manually commit changes
+           *  - auto - changes are automatically committed
+           * This can be overridden per-user from the 'Git config'
+           * section of 'User Settings' within the editor
+           */
+          mode: "manual"
+      }
+  },
+```
+
+
 **Symbolic Link to project**
 ```
 ln -s  ~/.node-red/projects/control-Kasbeel ~/control-Kasbeel
 ```
 
-## Securing NodeRed Https
+
+
+### 4. Secure NodeRed
+[Securing Node-Red](https://nodered.org/docs/user-guide/runtime/securing-node-red)
+
+#### Generate password hash
+```sh
+node-red admin hash-pw
+```
+
+#### Username and authentication
+
+To enable user authentication on the Editor and Admin API, uncomment the adminAuth property in your settings file:
+```javascript
+adminAuth: {
+    type: "credentials",
+    users: [
+        {
+            username: "admin",
+            password: "$2a$08$zZWtXTja0fB1pzD4sHCMyOCMYz2Z6dNbM6tl8sJogENOMcxWV9DN.",
+            permissions: "*"
+        },
+        {
+            username: "george",
+            password: "$2b$08$wuAqPiKJlVN27eF5qJp.RuQYuy6ZYONW7a/UWYxDTtwKFCdB8F19y",
+            permissions: "read"
+        }
+    ]
+}
+```
+
+
 
 
 
@@ -154,64 +291,6 @@ To install the Mosquitto broker on a Raspberry Pi, you can follow these steps. M
 
 
 
-
-# Setup Fixed Ip
-> Bookworm uses NetworkManager which has graphical and cli configuration/status tools.
-
-**Check connection name with**
-```bash
-kasbeel@kasbeel:~$ nmcli con show
-NAME                UUID                                  TYPE      DEVICE 
-Wired connection 1  78f189c7-a513-394c-9cf3-cd6b4b151129  ethernet  eth0   
-lo                  715eb882-caba-4a62-b00c-f1861f64acfb  loopback  lo     
-preconfigured       85b28655-0751-4500-b754-5830bcf03fb0  wifi      wlan0 
-```
-
-**Change name**
-```bash
-sudo nmcli connection modify "Wired connection 1" connection.id wiredcasa
-```
-
-**Change `eht0` ip**
-```bash 
-sudo nmcli con mod wiredcasa ipv4.addresses 192.168.1.80/24
-
-sudo nmcli con mod wiredcasa ipv4.gateway 192.168.1.1
-
-sudo nmcli con mod wiredcasa ipv4.dns 192.168.1.1
-
-sudo nmcli con mod wiredcasa ipv4.method manual
-
-# Save Changes
-sudo nmcli con up wiredcasa
-```
-Can view cahnges  **`/etc/NetworkManager/system-connections/wiredcasa.nmconnection`** 
-
-
-**Edit the NetworkManager configuration file:**
-```bash
-sudo nano /etc/NetworkManager/system-connections/wiredcasa.nmconnection
-```
-
-**Add static IP configuration**
-```
-[ipv4]
-method=manual
-address1=192.168.1.80/24
-gateway=192.168.1.1
-dns=192.168.1.1
-```
-
-
-Save and restart Network Manager
-```bash
-sudo systemctl restart NetworkManager
-```
-
-Verify Changes
-```bash
-nmcli connection show YOUR_CONNECTION_NAME | grep IP4.ADDRESS
-```
 
 
 
