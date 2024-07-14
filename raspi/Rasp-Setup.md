@@ -46,7 +46,7 @@ sudo nmcli con mod wiredcasa ipv4.method manual
 # Save Changes
 sudo nmcli con up wiredcasa
 ```
-Can view cahnges  **`/etc/NetworkManager/system-connections/wiredcasa.nmconnection`** 
+Can view changes  **`/etc/NetworkManager/system-connections/wiredcasa.nmconnection`** 
 
 
 **Edit the NetworkManager configuration file:**
@@ -404,4 +404,25 @@ Use URL `http://kasbeel.duckdns.org`:
   ```
   http://<your-external-ip>:1880
   ```
+
+
+
+# Update over the Air 
+### 1. Build Binary file
+In Arduino IDE: **Sketch > Export compiled Binary**
+![image](https://github.com/user-attachments/assets/fca777ba-0d12-41af-957c-f6bf3fee7b1e)
+
+Binary file generated to folder
+
+
+### 2. Run espota script
+
+[Download espota.py script](https://github.com/esp8266/Arduino/blob/master/tools/espota.py)
+
+Can also be found in `control-Kasbeel/scripts` folder
+
+```sh
+python espota.py -d -i <ip> -f <esp8266-binary-file>
+```
+
 
