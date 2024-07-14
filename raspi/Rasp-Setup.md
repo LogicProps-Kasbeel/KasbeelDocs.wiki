@@ -39,7 +39,7 @@ sudo nmcli con mod wiredcasa ipv4.addresses 192.168.1.80/24
 
 sudo nmcli con mod wiredcasa ipv4.gateway 192.168.1.1
 
-sudo nmcli con mod wiredcasa ipv4.dns 192.168.1.1
+sudo nmcli con mod wiredcasa ipv4.dns 8.8.8.8
 
 sudo nmcli con mod wiredcasa ipv4.method manual
 
