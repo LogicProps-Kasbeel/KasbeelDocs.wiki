@@ -9,3 +9,5 @@ Para programar por primera vez:
 - Antes de conectar el programador al PC poner GPIO0 a LOW, despues de conectarlo podemos dejar de apretar
 - Programar como generic esp8266 module
 
+
+La Memoria va muy justa y no podemos usar iot_utils porque el ejemplo basico ya supera el 52%
