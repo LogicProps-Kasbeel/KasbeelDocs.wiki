@@ -79,6 +79,51 @@ Topico | Ejemplo | Descripcion
 ### Esquema
 ![Macetas](https://github.com/LogicProps-Kasbeel/KasbeelDocs/blob/main/esquemas_electricos/macetas.svg)
 
-
 </details>
 
+-------------------------------------------------------------------------------------------------------------------------
+
+<details><summary>
+
+## puertas con rfid
+</summary>
+
+- La tarjeta master (`0xFF`) es para abrir la puerta
+- La tarjeta toggle (`0xFE`) es para cambiar el estado de la puerta
+
+### Publicados
+
+| Topico | Ejemplo | Descripcion                                                             |
+|--------|---------|-------------------------------------------------------------------------|
+| puerta | 1 / 0   | Publica 1 si la puerta esta abierta Publica 0 si la puerta esta cerrada |
+
+### Subscritos
+
+<table><thead>
+  <tr>
+    <th>Topico</th>
+    <th>Ejemplo</th>
+    <th>Descripcion</th>
+  </tr></thead>
+<tbody>
+  <tr>
+    <td>cmd/abrir</td>
+    <td>1</td>
+    <td>Abre la puerta</td>
+  </tr>
+  <tr>
+    <td>cmd/cerrar</td>
+    <td>1</td>
+    <td>Cierra la puerta</td>
+  </tr>
+  <tr>
+    <td>cmd/abrir_cerrar</td>
+    <td>{<br>"tiempo":100<br>}</td>
+    <td>Abre la puerta el tiempo indicado y la vuelve a cerrar<br>Tiempo en milisegundos</td>
+  </tr>
+</tbody>
+</table>
+
+
+
+</details>
