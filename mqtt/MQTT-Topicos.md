@@ -118,7 +118,14 @@ Topico | Ejemplo | Descripcion
   </tr>
   <tr>
     <td>cmd/abrir_cerrar</td>
-    <td>{<br>"tiempo":100<br>}</td>
+    <td>
+
+```javascript
+{
+    "tiempo":100
+}
+```
+</td>
     <td>Abre la puerta el tiempo indicado y la vuelve a cerrar<br>Tiempo en milisegundos</td>
   </tr>
 </tbody>
