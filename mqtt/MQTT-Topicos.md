@@ -120,7 +120,7 @@ Topico | Ejemplo | Descripcion
     <td>cmd/abrir_cerrar</td>
     <td>
 
-```javascript
+```json
 {
     "tiempo":100
 }
