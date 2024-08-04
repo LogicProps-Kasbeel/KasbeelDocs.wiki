@@ -26,6 +26,11 @@ Ip | Sistema
 # [Lista de topicos MQTT](mqtt-topicos)
 
 
+# Esquema Basico
+
+## Alimentacion NodemCUS
+![Esquema basico](https://github.com/LogicProps-Kasbeel/KasbeelDocs/blob/main/esquemas_electricos/alimentacion.svg)
+
 # Utiles MQTT
 
 **Subscribirse a un topico**
