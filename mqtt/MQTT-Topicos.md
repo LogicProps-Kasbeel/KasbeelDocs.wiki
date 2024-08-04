@@ -95,7 +95,7 @@ Topico | Ejemplo | Descripcion
 
 | Topico | Ejemplo | Descripcion                                                             |
 |--------|---------|-------------------------------------------------------------------------|
-| puerta | 1 / 0   | Publica 1 si la puerta esta abierta Publica 0 si la puerta esta cerrada |
+| puerta | 1 / 0   | Publica **`1`** si la puerta esta **abierta** <br> Publica **`0`** si la puerta esta **cerrada** |
 
 ### Subscritos
 
