@@ -1,5 +1,24 @@
 
+# Esquema
+```mermaid
+flowchart LR
+    ard(["Arduinos"])
+    pi("`Pi <br> node-red`")
+    ds[["Daslight"]]
 
+    ard <-- mqtt --> pi
+    linkStyle 0 stroke:cyan
+
+    pi -- "`<b>/osc/ds/...</b> <br> port:7000`" --> ds
+    ds -- "`<b>/osc/pi/...</b> <br> port:7001`" --> pi
+
+
+
+    style ard fill:blue
+    style pi fill:red,color:white
+    
+```
+ 
 # IPs
 ## Ip de Epiphany
 Ip | Sistema
