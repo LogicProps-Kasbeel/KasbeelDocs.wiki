@@ -83,6 +83,12 @@ Topico | Ejemplo | Descripcion
 
 </details>
 
+### HTTP
+- `ip/update`: Actualizar fw
+- `ip/estado`: JSON del estado
+
+
+
 -------------------------------------------------------------------------------------------------------------------------
 
 <details><summary>
