@@ -1,5 +1,10 @@
 
 # Topicos Comunes
+> [!IMPORTANT]
+> http://:ip te devuelve la informacion de lib_info
+> 
+> Desde http://:ip/update se puede actualizar el FW 
+
 ### Publicados
 <table>
 <thead>
@@ -25,12 +30,7 @@
 }
 ```
 </td>
-    <td>Información de version de la libreria iot_utils </td>
-  </tr>
-  <tr>
-    <td><code>fw_version</code></td>
-    <td>"1.0"</td>
-    <td>Versión FW del programa</td>
+    <td>Información de version de la libreria iot_utils y version firmware del dispositivo</td>
   </tr>
   <tr>
     <td><code>keepalive</code></td>
