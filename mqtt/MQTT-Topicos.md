@@ -1,9 +1,9 @@
 
 # Topicos Comunes
 > [!IMPORTANT]
-> http://:ip te devuelve la informacion de lib_info
+> `http://:ip` te devuelve la informacion de lib_info
 > 
-> Desde http://:ip/update se puede actualizar el FW 
+> Desde `http://:ip/update` se puede actualizar el FW 
 
 ### Publicados
 <table>
