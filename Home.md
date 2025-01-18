@@ -14,7 +14,7 @@ flowchart LR
 
 
 
-    style ard fill:blue
+    style ard fill:blue,color:white
     style pi fill:red,color:white
     
 ```
