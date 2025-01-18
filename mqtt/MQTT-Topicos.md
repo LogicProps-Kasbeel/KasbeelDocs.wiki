@@ -78,14 +78,16 @@ Topico | Ejemplo | Descripcion
 
 ### Subscritos
 
+### HTTP
+- `ip/update`: Actualizar fw
+- `ip/estado`: JSON del estado
+
 ### Esquema
 ![Macetas](https://github.com/LogicProps-Kasbeel/KasbeelDocs/blob/main/esquemas_electricos/macetas.svg)
 
 </details>
 
-### HTTP
-- `ip/update`: Actualizar fw
-- `ip/estado`: JSON del estado
+
 
 
 
