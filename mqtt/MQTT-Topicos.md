@@ -16,10 +16,12 @@
         
 ```json
 {
-    "lib_version":"1.0.0",
-    "topic_header":"juegos/macetas",
-    "subscribed":["restart"],
-    "keepalive":5000
+  "fw_version":1,
+  "fw_subversion":0,
+  "lib_version":"1.0.0",
+  "topic_header":"juegos/macetas",
+  "subscribed":["restart"],
+  "keepalive":5000
 }
 ```
 </td>
