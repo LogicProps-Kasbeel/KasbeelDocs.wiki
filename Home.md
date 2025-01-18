@@ -1,5 +1,5 @@
 
-# Esquema
+# Esquema comunicaciones
 ```mermaid
 flowchart LR
     ard(["Arduinos"])
@@ -49,10 +49,8 @@ Ip | Sistema
 
 
 
-# Esquema Basico
-
-## Alimentacion NodemCUS
-![Esquema basico](https://github.com/LogicProps-Kasbeel/KasbeelDocs/blob/main/esquemas_electricos/alimentacion.svg)
+# Placa Nodemcu
+![PlacaNodemcu](https://github.com/user-attachments/assets/53fe2443-56e3-49a6-9c12-50d178b384ff)
 
 # Utiles MQTT
 
