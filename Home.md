@@ -21,7 +21,7 @@ flowchart LR
 
 # Links Wiki
 - ### [Lista de topicos MQTT](mqtt-topicos)
-- ### [Lista Comandos OSC](commandos-osc)
+- ### [Lista Comandos OSC](Commandos-OSC)
 
 
 # IPs
