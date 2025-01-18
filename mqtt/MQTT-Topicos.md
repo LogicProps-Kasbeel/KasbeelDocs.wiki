@@ -58,9 +58,14 @@ Topico | Ejemplo | Descripcion
 
 
 
+
+
+
+
+
+
+
 # Devices
-
-
 
 <details><summary>
 
@@ -141,6 +146,57 @@ Topico | Ejemplo | Descripcion
 </tbody>
 </table>
 
+
+
+</details>
+
+-------------------------------------------------------------------------------------------------------------------------
+
+
+<details><summary>
+
+## rayoled
+</summary>
+
+**Nombre**: `devices/rayoled/`
+
+**IP**: `http://devices-rayoled.local` 
+
+### Publicados
+
+Topico | Ejemplo | Descripcion
+---- | ---- | ---
+| estado  | `{"estado":"OFF"}` | Publica el estado string en un objeto    |
+
+Estados:
+- `"OFF"`
+- `"TEST"` *no implementado*
+- `"READY"`
+- `"PLAYING"`
+- `"DONE"`
+
+
+### Subscritos
+
+<details><summary><code>/cmd/start</code></summary>
+
+**Cuerpo:**
+```javascript
+{
+  "led_speed": 10, // cada cuantos ms se mueve 1 led el rayo 
+  "len_rayo": 6, // longiud del rayo
+  "flip_leds": true // si ir del reves
+}
+```
+Si el campo no esta presente se dejara los valores por defectos
+
+</details>
+
+
+### HTTP
+- `ip/update`: Actualizar fw
+- `ip/estado`: JSON del estado
+- `ip/cmd/start`: Empieza el efecto
 
 
 </details>
