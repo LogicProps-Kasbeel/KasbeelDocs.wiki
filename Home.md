@@ -18,7 +18,12 @@ flowchart LR
     style pi fill:red,color:white
     
 ```
- 
+
+# Links Wiki
+- ### [Lista de topicos MQTT](mqtt-topicos)
+- ### [Lista Comandos OSC](commandos-osc)
+
+
 # IPs
 ## Ip de Epiphany
 Ip | Sistema
@@ -42,7 +47,6 @@ Ip | Sistema
 192.168.1.80 |	Kasbeel
 
 
-# [Lista de topicos MQTT](mqtt-topicos)
 
 
 # Esquema Basico
