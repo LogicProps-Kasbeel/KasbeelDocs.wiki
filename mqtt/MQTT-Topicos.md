@@ -183,11 +183,11 @@ Estados:
 **Cuerpo:**
 ```javascript
 {
-  "led_speed": 15,    // Cada cuantos ms se actualiza el rayo
-  "led_skipped": 2,   // Cuantos leds avanza en cada actualizacion
-  "len_rayo": 12,     // longiud del rayo
-  "flip_leds": true,   // si ir del reves
-  "color":[100, 0, 255]// color RGB
+  "led_speed": 15,      // Cada cuantos ms se actualiza el rayo
+  "led_skipped": 2,     // Cuantos leds avanza en cada actualizacion
+  "len_rayo": 12,       // longitud del rayo
+  "color":[100, 0, 255],// color RGB
+  "flip_leds": true     // si ir del reves
 }
 ```
 Si el campo no esta presente se dejara los valores por defectos
