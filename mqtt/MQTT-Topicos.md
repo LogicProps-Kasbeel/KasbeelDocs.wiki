@@ -183,12 +183,26 @@ Estados:
 **Cuerpo:**
 ```javascript
 {
-  "led_speed": 10, // cada cuantos ms se mueve 1 led el rayo 
-  "len_rayo": 6, // longiud del rayo
-  "flip_leds": true // si ir del reves
+  "led_speed": 15,    // Cada cuantos ms se actualiza el rayo
+  "led_skipped": 2,   // Cuantos leds avanza en cada actualizacion
+  "len_rayo": 12,     // longiud del rayo
+  "flip_leds": true,   // si ir del reves
+  "color":[100, 0, 255]// color RGB
 }
 ```
 Si el campo no esta presente se dejara los valores por defectos
+
+</details>
+
+<details><summary><code>/cmd/test</code></summary>
+
+**Cuerpo:**
+```javascript
+{
+  "led_index": 5, // Indice a testear 
+  "color": [255,255,255], // Color RGB
+}
+```
 
 </details>
 
