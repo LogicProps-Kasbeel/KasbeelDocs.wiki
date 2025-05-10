@@ -29,7 +29,7 @@ flowchart LR
 Ip | Sistema
 --- | ---
 192.168.1.75 |	~~Control Epiphany~~ Ordenador Dashlight Epiphany
-192.168.1.118| 	Audio
+192.168.1.118| 	~~Audio~~ El audio lo controla el Daslight
 192.168.1.119| 	Regulador de Luz
 192.168.1.120| 	Mesa de las Runas
 192.168.1.121| 	Boton Play
