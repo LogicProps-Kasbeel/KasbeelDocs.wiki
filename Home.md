@@ -40,6 +40,7 @@ Ip | Sistema
 192.168.1.126| 	Tele Casita Muñecas
 192.168.1.127| 	Node Hall Casita Muñecas
 192.168.1.129| 	WatchDog Runas
+daslight_inputs.local | Control de los inputs 
 
 ## Kasbeel
 Ip | Sistema
