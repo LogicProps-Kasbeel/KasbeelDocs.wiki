@@ -28,7 +28,7 @@ flowchart LR
 ## Ip de Epiphany
 Ip | Sistema
 --- | ---
-192.168.1.75 |	Control Epiphany
+192.168.1.75 |	~~Control Epiphany~~ Ordenador Dashlight Epiphany
 192.168.1.118| 	Audio
 192.168.1.119| 	Regulador de Luz
 192.168.1.120| 	Mesa de las Runas
@@ -37,8 +37,8 @@ Ip | Sistema
 192.168.1.123| 	Juego Armario
 192.168.1.124| 	Solenoide Wifi
 192.168.1.125| 	Muñeca MP3
-192.168.1.126| 	Tele Casita Munecas
-192.168.1.127| 	Node Hall Casita Munecas
+192.168.1.126| 	Tele Casita Muñecas
+192.168.1.127| 	Node Hall Casita Muñecas
 192.168.1.129| 	WatchDog Runas
 
 ## Kasbeel
